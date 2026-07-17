@@ -1459,7 +1459,8 @@ module.exports = grammar({
           seq($.type_argument, ":>", $._type),
           seq($.type_argument, ":", "null"),
           seq(
-            $.type_argument,
+            // The head may be parenthesized: when (^a or ^b): (member ...)
+            choice($.type_argument, seq("(", $.type_argument, ")")),
             ":",
             "(",
             choice(

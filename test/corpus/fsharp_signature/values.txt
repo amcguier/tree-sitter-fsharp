@@ -366,3 +366,54 @@ val speed : float<m/s>
                     (simple_type
                       (long_identifier
                         (identifier)))))))))))))
+
+===
+val with SRTP member constraint
+:language(fsharp_signature)
+===
+
+module M
+
+val inline prepend: s: ^a -> c: ^b -> 'c when (^a or ^b): (static member (+): ^a * ^b -> 'c)
+
+---
+
+(file
+  (named_module
+    (long_identifier
+      (identifier))
+    (value_definition
+      (value_declaration_left
+        (identifier_pattern
+          (long_identifier_or_op
+            (identifier))))
+      (curried_spec
+        (arguments_spec
+          (argument_spec
+            (argument_name_spec
+              (identifier))
+            (type_argument
+              (identifier))))
+        (arguments_spec
+          (argument_spec
+            (argument_name_spec
+              (identifier))
+            (type_argument
+              (identifier))))
+        (type_argument
+          (identifier)))
+      (type_argument_constraints
+        (constraint
+          (type_argument
+            (identifier)
+            (identifier))
+          (trait_member_constraint
+            (op_identifier)
+            (compound_type
+              (type_argument
+                (identifier))
+              (function_type
+                (type_argument
+                  (identifier))
+                (type_argument
+                  (identifier))))))))))

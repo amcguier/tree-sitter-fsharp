@@ -133,9 +133,11 @@ module.exports = grammar(require("../fsharp/grammar"), {
         seq(
           optional($.attributes),
           "val",
+          optional("inline"),
           $.value_declaration_left,
           ":",
           $.curried_spec,
+          optional($.type_argument_constraints),
           optional(seq("=", field("body", $._expression_block))),
         ),
       ),
