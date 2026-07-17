@@ -267,3 +267,65 @@ type T =
               (simple_type
                 (long_identifier
                   (identifier))))))))))
+
+===
+member signature with named attribute arguments
+:language(fsharp_signature)
+===
+
+module M
+
+type T =
+    [<JsonRpcMethod(Methods.FormatDocument, UseSingleObjectParameterDeserialization = true)>]
+    member FormatDocumentAsync:
+        request: FormatDocumentRequest -> Task<Client.Types.FormatDocumentResponse>
+
+---
+
+(file
+  (named_module
+    (long_identifier
+      (identifier))
+    (type_definition
+      (anon_type_defn
+        (type_name
+          (identifier))
+        (type_extension_elements
+          (member_defn
+            (attributes
+              (attribute
+                (simple_type
+                  (long_identifier
+                    (identifier)))
+                (paren_expression
+                  (tuple_expression
+                    (long_identifier_or_op
+                      (long_identifier
+                        (identifier)
+                        (identifier)))
+                    (infix_expression
+                      (long_identifier_or_op
+                        (identifier))
+                      (infix_op)
+                      (const
+                        (bool)))))))
+            (member_signature
+              (identifier)
+              (curried_spec
+                (arguments_spec
+                  (argument_spec
+                    (argument_name_spec
+                      (identifier))
+                    (simple_type
+                      (long_identifier
+                        (identifier)))))
+                (generic_type
+                  (long_identifier
+                    (identifier))
+                  (type_attributes
+                    (type_attribute
+                      (simple_type
+                        (long_identifier
+                          (identifier)
+                          (identifier)
+                          (identifier))))))))))))))

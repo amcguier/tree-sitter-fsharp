@@ -106,6 +106,10 @@
           "named": true
         },
         {
+          "type": "infix_expression",
+          "named": true
+        },
+        {
           "type": "list_pattern",
           "named": true
         },
@@ -697,6 +701,10 @@
           "named": true
         },
         {
+          "type": "infix_expression",
+          "named": true
+        },
+        {
           "type": "list_type",
           "named": true
         },
@@ -946,6 +954,10 @@
           },
           {
             "type": "generic_type",
+            "named": true
+          },
+          {
+            "type": "infix_expression",
             "named": true
           },
           {
@@ -1589,6 +1601,10 @@
           "named": true
         },
         {
+          "type": "infix_expression",
+          "named": true
+        },
+        {
           "type": "long_identifier_or_op",
           "named": true
         },
@@ -1781,6 +1797,10 @@
       "types": [
         {
           "type": "const",
+          "named": true
+        },
+        {
+          "type": "infix_expression",
           "named": true
         },
         {
@@ -2285,6 +2305,10 @@
           "named": true
         },
         {
+          "type": "infix_expression",
+          "named": true
+        },
+        {
           "type": "long_identifier_or_op",
           "named": true
         },
@@ -2374,6 +2398,10 @@
         "types": [
           {
             "type": "const",
+            "named": true
+          },
+          {
+            "type": "infix_expression",
             "named": true
           },
           {
@@ -2679,6 +2707,42 @@
         }
       ]
     }
+  },
+  {
+    "type": "infix_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "const",
+          "named": true
+        },
+        {
+          "type": "infix_expression",
+          "named": true
+        },
+        {
+          "type": "infix_op",
+          "named": true
+        },
+        {
+          "type": "long_identifier_or_op",
+          "named": true
+        },
+        {
+          "type": "paren_expression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "infix_op",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "int16",
@@ -3187,6 +3251,10 @@
           "named": true
         },
         {
+          "type": "infix_expression",
+          "named": true
+        },
+        {
           "type": "list_type",
           "named": true
         },
@@ -3399,6 +3467,10 @@
             "named": true
           },
           {
+            "type": "infix_expression",
+            "named": true
+          },
+          {
             "type": "list_type",
             "named": true
           },
@@ -3461,6 +3533,10 @@
             "named": true
           },
           {
+            "type": "infix_expression",
+            "named": true
+          },
+          {
             "type": "long_identifier_or_op",
             "named": true
           },
@@ -3515,6 +3591,10 @@
         },
         {
           "type": "generic_type",
+          "named": true
+        },
+        {
+          "type": "infix_expression",
           "named": true
         },
         {
@@ -3774,6 +3854,10 @@
           "named": true
         },
         {
+          "type": "infix_expression",
+          "named": true
+        },
+        {
           "type": "long_identifier_or_op",
           "named": true
         },
@@ -3949,6 +4033,10 @@
       "types": [
         {
           "type": "const",
+          "named": true
+        },
+        {
+          "type": "infix_expression",
           "named": true
         },
         {
@@ -4220,6 +4308,10 @@
           "named": true
         },
         {
+          "type": "infix_expression",
+          "named": true
+        },
+        {
           "type": "long_identifier_or_op",
           "named": true
         },
@@ -4337,6 +4429,10 @@
         },
         {
           "type": "import_decl",
+          "named": true
+        },
+        {
+          "type": "infix_expression",
           "named": true
         },
         {
@@ -4624,6 +4720,10 @@
         },
         {
           "type": "generic_type",
+          "named": true
+        },
+        {
+          "type": "infix_expression",
           "named": true
         },
         {
@@ -4990,6 +5090,10 @@
           "named": true
         },
         {
+          "type": "infix_expression",
+          "named": true
+        },
+        {
           "type": "long_identifier_or_op",
           "named": true
         },
@@ -5197,6 +5301,10 @@
       "types": [
         {
           "type": "const",
+          "named": true
+        },
+        {
+          "type": "infix_expression",
           "named": true
         },
         {
@@ -5575,6 +5683,10 @@
             "named": true
           },
           {
+            "type": "infix_expression",
+            "named": true
+          },
+          {
             "type": "interface_implementation",
             "named": true
           },
@@ -5619,6 +5731,10 @@
         },
         {
           "type": "function_or_value_defn",
+          "named": true
+        },
+        {
+          "type": "infix_expression",
           "named": true
         },
         {
@@ -6339,6 +6455,10 @@
             "named": true
           },
           {
+            "type": "infix_expression",
+            "named": true
+          },
+          {
             "type": "long_identifier_or_op",
             "named": true
           },
@@ -6388,6 +6508,10 @@
   },
   {
     "type": "!",
+    "named": false
+  },
+  {
+    "type": "!=",
     "named": false
   },
   {
@@ -6459,11 +6583,19 @@
     "named": false
   },
   {
+    "type": "$",
+    "named": false
+  },
+  {
     "type": "$\"",
     "named": false
   },
   {
     "type": "$\"\"\"",
+    "named": false
+  },
+  {
+    "type": "%",
     "named": false
   },
   {
@@ -6503,7 +6635,23 @@
     "named": false
   },
   {
+    "type": "+",
+    "named": false
+  },
+  {
+    "type": "+.",
+    "named": false
+  },
+  {
     "type": ",",
+    "named": false
+  },
+  {
+    "type": "-",
+    "named": false
+  },
+  {
+    "type": "-.",
     "named": false
   },
   {
@@ -6528,6 +6676,10 @@
   },
   {
     "type": "::",
+    "named": false
+  },
+  {
+    "type": ":=",
     "named": false
   },
   {
@@ -6556,6 +6708,14 @@
   },
   {
     "type": "?",
+    "named": false
+  },
+  {
+    "type": "?->",
+    "named": false
+  },
+  {
+    "type": "?<-",
     "named": false
   },
   {

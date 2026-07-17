@@ -146,7 +146,14 @@ module.exports = grammar(require("../fsharp/grammar"), {
       choice(seq($._indent, $._expression, $._dedent), $._expression),
 
     _expression: ($, _original) =>
-      choice("null", $.const, $.long_identifier_or_op, $.paren_expression),
+      choice(
+        "null",
+        $.const,
+        $.long_identifier_or_op,
+        $.paren_expression,
+        // named attribute arguments: [<Attr(X, Y = true)>]
+        $.infix_expression,
+      ),
 
     paren_expression: ($, _original) =>
       prec(1, seq("(", choice($.tuple_expression, $._expression), ")")),
