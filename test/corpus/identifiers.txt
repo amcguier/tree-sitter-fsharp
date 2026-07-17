@@ -109,3 +109,22 @@ let x =
           (long_identifier_or_op
             (op_identifier)))
         (array_expression)))))
+
+===
+double-backtick identifier containing single backticks
+===
+
+let ``name with `embedded` ticks`` () = 1
+
+---
+
+(file
+  (declaration_expression
+    (function_or_value_defn
+      (function_declaration_left
+        (identifier)
+        (argument_patterns
+          (const
+            (unit))))
+      (const
+        (int)))))

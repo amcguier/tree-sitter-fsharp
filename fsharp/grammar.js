@@ -2227,7 +2227,9 @@ module.exports = grammar({
     // Identifiers:
     identifier: (_) =>
       token(
-        choice(/[_\p{XID_Start}][_'\p{XID_Continue}]*/, /``([^`\n\r\t])+``/),
+        // ``...`` idents may contain single backticks (not doubled), per
+        // lex.fsl: "``" ([^'`''\n''\r''\t'] | '`' [^'`''\n''\r''\t'])+ "``"
+        choice(/[_\p{XID_Start}][_'\p{XID_Continue}]*/, /``([^`\n\r\t]|`[^`\n\r\t])+``/),
       ),
 
     long_identifier: ($) =>
