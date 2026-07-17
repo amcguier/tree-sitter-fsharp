@@ -670,3 +670,80 @@ match x with
         (long_identifier_or_op
           (long_identifier
             (identifier)))))))
+
+===
+multiline named-field pattern arguments
+===
+
+let f e =
+    match e with
+    | App(
+        isInfix = true
+        funcExpr = LongIdent(
+            longDotId = SynLongIdent([ operatorIdent ], [], []))
+        argExpr = Tuple(exprs = [ e1; e2 ])) -> 1
+    | _ -> 2
+
+---
+
+(file
+  (declaration_expression
+    (function_or_value_defn
+      (function_declaration_left
+        (identifier)
+        (argument_patterns
+          (long_identifier
+            (identifier))))
+      (match_expression
+        (long_identifier_or_op
+          (identifier))
+        (rules
+          (rule
+            (identifier_pattern
+              (long_identifier_or_op
+                (identifier))
+              (named_field_pattern
+                (named_field
+                  (identifier)
+                  (const
+                    (bool)))
+                (named_field
+                  (identifier)
+                  (identifier_pattern
+                    (long_identifier_or_op
+                      (identifier))
+                    (named_field_pattern
+                      (named_field
+                        (identifier)
+                        (identifier_pattern
+                          (long_identifier_or_op
+                            (identifier))
+                          (paren_pattern
+                            (repeat_pattern
+                              (list_pattern
+                                (identifier_pattern
+                                  (long_identifier_or_op
+                                    (identifier))))
+                              (list_pattern)
+                              (list_pattern))))))))
+                (named_field
+                  (identifier)
+                  (identifier_pattern
+                    (long_identifier_or_op
+                      (identifier))
+                    (named_field_pattern
+                      (named_field
+                        (identifier)
+                        (list_pattern
+                          (identifier_pattern
+                            (long_identifier_or_op
+                              (identifier)))
+                          (identifier_pattern
+                            (long_identifier_or_op
+                              (identifier))))))))))
+            (const
+              (int)))
+          (rule
+            (wildcard_pattern)
+            (const
+              (int))))))))

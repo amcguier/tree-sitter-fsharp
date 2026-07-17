@@ -42,6 +42,7 @@ enum TokenType {
   IN,
   DO_KEYWORD,
   TRY_INDENT,
+  NEWLINE_INDENT,
   PREPROC_INACTIVE,
   ELEM_SEP,
   ERROR_SENTINEL
@@ -1621,6 +1622,18 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     // terminating `with`/`finally` sits at the same column as the body.
     push_indent(scanner, indent_length, INDENT_TRY);
     lexer->result_symbol = TRY_INDENT;
+    return true;
+  }
+
+  if (valid_symbols[NEWLINE_INDENT] && !valid_symbols[ERROR_SENTINEL] &&
+      found_end_of_line && !found_bracket_end && !found_preprocessor_end &&
+      !found_same_line_pipe_infix) {
+    // Like INDENT but only fires when a newline was actually crossed, so a
+    // grammar rule can offer an indented multiline alternative without the
+    // zero-width mid-line INDENT killing its competing single-line readings
+    // (used by multiline named-field patterns after '(').
+    push_indent(scanner, indent_length, INDENT_NORMAL);
+    lexer->result_symbol = NEWLINE_INDENT;
     return true;
   }
 

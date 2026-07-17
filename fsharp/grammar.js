@@ -100,6 +100,7 @@ module.exports = grammar({
     $._in, // external 'in' keyword token for let...in expressions; only produced when valid, so 'in' as identifier in query/CE contexts is unaffected
     $._do_keyword, // external 'do' terminating a while/for header; distinct from do_expression's 'do' so `while a && b do` reduces the condition instead of shifting 'do' as an application argument
     $._try_indent, // like _indent, but opens a try-body scope that can be force-closed when its 'with'/'finally' sits at the same column as the body
+    $._newline_indent, // like _indent but only fires after a newline: keeps the single-line reading available to competing rules (used by multiline named-field patterns)
     $.preproc_inactive, // extra: an inactive `#else`..`#endif` region (or dangling `#endif`) of a directive whose `#if` line was skipped as trivia because the grammar has no preproc rule at that position
     $._elem_separator, // fires at a column-0 line while only the base indent level is open: separates top-level module elements so an application expression cannot absorb the next element
 
@@ -552,7 +553,24 @@ module.exports = grammar({
 
     named_field_pattern: ($) =>
       prec.left(
-        seq("(", $.named_field, repeat(seq($._newline, $.named_field)), ")"),
+        seq(
+          "(",
+          choice(
+            seq($.named_field, repeat(seq($._newline, $.named_field))),
+            // Fields on lines indented after the '(' (e.g. multiline
+            // SynExpr.App(isInfix = ... patterns). _newline_indent only
+            // fires after an actual newline, so the single-line alternative
+            // above (and competing rules like paren_pattern) are unaffected.
+            seq(
+              $._newline_indent,
+              $.named_field,
+              repeat(seq($._newline, $.named_field)),
+              optional($._newline),
+              $._dedent,
+            ),
+          ),
+          ")",
+        ),
       ),
 
     identifier_pattern: ($) =>
