@@ -1213,6 +1213,33 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
         indent_length = lexer->get_column(lexer);
         advance(lexer);
         if (match_keyword_rest(lexer, op->rest)) {
+          // 'interface' followed by a type on the same line is the
+          // interface-implementation form (`interface IFoo`), not the
+          // explicit `interface ... end` block. Decline the block token so
+          // INDENT fires instead and the class-body path can parse it.
+          // The decision is made on the first character after the keyword,
+          // because the block token's extent must end exactly at the
+          // keyword (only whitespace may be consumed before mark_end):
+          // end-of-line, comments, and 'e' (as in the closing 'end' of an
+          // empty block: `type A = interface end`) keep the block form.
+          // The 'e' test over-approximates - an implemented interface whose
+          // name starts with 'e' stays on the block path (unparsed today
+          // as well, so no regression).
+          if (op->token == INTERFACE && valid_symbols[INDENT] &&
+              !valid_symbols[ERROR_SENTINEL]) {
+            while (lexer->lookahead == ' ' || lexer->lookahead == '\t') {
+              advance(lexer);
+            }
+            bool block_form = lexer->lookahead == '\n' ||
+                              lexer->lookahead == '\r' || lexer->eof(lexer) ||
+                              lexer->lookahead == '/' ||
+                              lexer->lookahead == '(' ||
+                              lexer->lookahead == 'e';
+            if (!block_form) {
+              failed_block_opener = true;
+              break;
+            }
+          }
           lexer->mark_end(lexer);
           lexer->result_symbol = op->token;
           return true;

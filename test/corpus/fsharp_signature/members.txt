@@ -1,0 +1,26 @@
+===
+interface implementation declaration in signature type
+:language(fsharp_signature)
+===
+
+namespace N
+
+type T =
+    interface System.IDisposable
+
+---
+
+(file
+  (namespace
+    (long_identifier
+      (identifier))
+    (type_definition
+      (anon_type_defn
+        (type_name
+          (identifier))
+        (type_extension_elements
+          (interface_implementation
+            (simple_type
+              (long_identifier
+                (identifier)
+                (identifier)))))))))
