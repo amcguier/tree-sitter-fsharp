@@ -1,0 +1,229 @@
+===
+member signature in union type definition
+:language(fsharp_signature)
+===
+
+namespace N
+
+type T =
+    | A of string
+
+    member Foo: unit -> string
+
+---
+
+(file
+  (namespace
+    (long_identifier
+      (identifier))
+    (type_definition
+      (union_type_defn
+        (type_name
+          (identifier))
+        (union_type_cases
+          (union_type_case
+            (identifier)
+            (union_type_fields
+              (union_type_field
+                (simple_type
+                  (long_identifier
+                    (identifier)))))))
+        (type_extension_elements
+          (member_defn
+            (member_signature
+              (identifier)
+              (curried_spec
+                (arguments_spec
+                  (argument_spec
+                    (simple_type
+                      (long_identifier
+                        (identifier)))))
+                (simple_type
+                  (long_identifier
+                    (identifier)))))))))))
+
+===
+static member signature after union cases
+:language(fsharp_signature)
+===
+
+namespace N
+
+type T =
+    | A of string
+    static member Create: unit -> T
+
+---
+
+(file
+  (namespace
+    (long_identifier
+      (identifier))
+    (type_definition
+      (union_type_defn
+        (type_name
+          (identifier))
+        (union_type_cases
+          (union_type_case
+            (identifier)
+            (union_type_fields
+              (union_type_field
+                (simple_type
+                  (long_identifier
+                    (identifier)))))))
+        (type_extension_elements
+          (member_defn
+            (member_signature
+              (identifier)
+              (curried_spec
+                (arguments_spec
+                  (argument_spec
+                    (simple_type
+                      (long_identifier
+                        (identifier)))))
+                (simple_type
+                  (long_identifier
+                    (identifier)))))))))))
+
+===
+member signature with named-field union case
+:language(fsharp_signature)
+===
+
+namespace N
+
+type FormatSelectionResponse =
+    | Formatted of filename: string * formattedContent: string
+    | Error of filename: string * formattingError: string
+
+    member AsFormatResponse: unit -> string
+
+---
+
+(file
+  (namespace
+    (long_identifier
+      (identifier))
+    (type_definition
+      (union_type_defn
+        (type_name
+          (identifier))
+        (union_type_cases
+          (union_type_case
+            (identifier)
+            (union_type_fields
+              (union_type_field
+                (identifier)
+                (simple_type
+                  (long_identifier
+                    (identifier))))
+              (union_type_field
+                (identifier)
+                (simple_type
+                  (long_identifier
+                    (identifier))))))
+          (union_type_case
+            (identifier)
+            (union_type_fields
+              (union_type_field
+                (identifier)
+                (simple_type
+                  (long_identifier
+                    (identifier))))
+              (union_type_field
+                (identifier)
+                (simple_type
+                  (long_identifier
+                    (identifier)))))))
+        (type_extension_elements
+          (member_defn
+            (member_signature
+              (identifier)
+              (curried_spec
+                (arguments_spec
+                  (argument_spec
+                    (simple_type
+                      (long_identifier
+                        (identifier)))))
+                (simple_type
+                  (long_identifier
+                    (identifier)))))))))))
+
+===
+member signature in record type definition
+:language(fsharp_signature)
+===
+
+namespace N
+
+type R =
+    { X: int }
+
+    member Length: int
+    static member inline Zero: R
+
+---
+
+(file
+  (namespace
+    (long_identifier
+      (identifier))
+    (type_definition
+      (record_type_defn
+        (type_name
+          (identifier))
+        (record_fields
+          (record_field
+            (identifier)
+            (simple_type
+              (long_identifier
+                (identifier)))))
+        (type_extension_elements
+          (member_defn
+            (member_signature
+              (identifier)
+              (curried_spec
+                (simple_type
+                  (long_identifier
+                    (identifier))))))
+          (member_defn
+            (member_signature
+              (identifier)
+              (curried_spec
+                (simple_type
+                  (long_identifier
+                    (identifier)))))))))))
+
+===
+property signature with getter
+:language(fsharp_signature)
+===
+
+namespace N
+
+type T =
+    | A
+
+    member Item: int with get
+
+---
+
+(file
+  (namespace
+    (long_identifier
+      (identifier))
+    (type_definition
+      (union_type_defn
+        (type_name
+          (identifier))
+        (union_type_cases
+          (union_type_case
+            (identifier)))
+        (type_extension_elements
+          (member_defn
+            (member_signature
+              (identifier)
+              (curried_spec
+                (simple_type
+                  (long_identifier
+                    (identifier)))))))))))
