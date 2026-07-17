@@ -3997,3 +3997,38 @@ type AfterConn = { X : int }
           (simple_type
             (long_identifier
               (identifier))))))))
+
+===
+type abbreviation: postfix of generic type
+===
+
+type MutRecShapes<'a, 'b> = MutRecShape<'a, 'b> list
+
+---
+
+(file
+  (type_definition
+    (type_abbrev_defn
+      (type_name
+        (long_identifier
+          (identifier))
+        (type_arguments
+          (type_argument_defn
+            (type_argument
+              (identifier)))
+          (type_argument_defn
+            (type_argument
+              (identifier)))))
+      (postfix_type
+        (generic_type
+          (long_identifier
+            (identifier))
+          (type_attributes
+            (type_attribute
+              (type_argument
+                (identifier)))
+            (type_attribute
+              (type_argument
+                (identifier)))))
+        (long_identifier
+          (identifier))))))

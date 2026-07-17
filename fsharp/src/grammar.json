@@ -5371,6 +5371,35 @@
         ]
       }
     },
+    "_multiline_generic_postfix_type": {
+      "type": "PREC_RIGHT",
+      "value": 6,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_multiline_generic_type_head"
+            },
+            "named": true,
+            "value": "generic_type"
+          },
+          {
+            "type": "REPEAT1",
+            "content": {
+              "type": "SYMBOL",
+              "name": "long_identifier"
+            }
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_dedent"
+          }
+        ]
+      }
+    },
     "atomic_type": {
       "type": "PREC_RIGHT",
       "value": 0,
@@ -6645,6 +6674,15 @@
                     },
                     "named": true,
                     "value": "compound_type"
+                  },
+                  {
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "_multiline_generic_postfix_type"
+                    },
+                    "named": true,
+                    "value": "postfix_type"
                   },
                   {
                     "type": "SYMBOL",

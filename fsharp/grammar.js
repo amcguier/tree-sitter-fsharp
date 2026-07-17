@@ -1441,6 +1441,18 @@ module.exports = grammar({
         ),
       ),
 
+    // Postfix abbreviation of a generic type, e.g. `type T = Foo<'a> list`.
+    // Same deferred-_dedent trick as the compound variant above.
+    _multiline_generic_postfix_type: ($) =>
+      prec.right(
+        6,
+        seq(
+          alias($._multiline_generic_type_head, $.generic_type),
+          repeat1($.long_identifier),
+          $._dedent,
+        ),
+      ),
+
     atomic_type: ($) =>
       prec.right(
         choice(
@@ -1650,6 +1662,7 @@ module.exports = grammar({
             choice(
               alias($._multiline_generic_function_type, $.function_type),
               alias($._multiline_generic_compound_type, $.compound_type),
+              alias($._multiline_generic_postfix_type, $.postfix_type),
               $._type,
               $.measure,
               alias($._multiline_generic_type, $.generic_type),
