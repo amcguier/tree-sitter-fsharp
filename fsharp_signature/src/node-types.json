@@ -2820,6 +2820,10 @@
         "required": true,
         "types": [
           {
+            "type": "class_inherits_decl",
+            "named": true
+          },
+          {
             "type": "interface_implementation",
             "named": true
           },

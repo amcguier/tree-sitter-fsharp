@@ -7350,8 +7350,17 @@
                     {
                       "type": "REPEAT",
                       "content": {
-                        "type": "SYMBOL",
-                        "name": "_type_defn_elements"
+                        "type": "CHOICE",
+                        "members": [
+                          {
+                            "type": "SYMBOL",
+                            "name": "class_inherits_decl"
+                          },
+                          {
+                            "type": "SYMBOL",
+                            "name": "_type_defn_elements"
+                          }
+                        ]
                       }
                     },
                     {

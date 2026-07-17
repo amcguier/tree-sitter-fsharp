@@ -4032,3 +4032,38 @@ type MutRecShapes<'a, 'b> = MutRecShape<'a, 'b> list
                 (identifier)))))
         (long_identifier
           (identifier))))))
+
+===
+interface block with inherit
+===
+
+type I =
+    interface
+        inherit System.IDisposable
+        abstract member Clear: unit -> unit
+    end
+
+---
+
+(file
+  (type_definition
+    (interface_type_defn
+      (type_name
+        (identifier))
+      (class_inherits_decl
+        (simple_type
+          (long_identifier
+            (identifier)
+            (identifier))))
+      (member_defn
+        (member_signature
+          (identifier)
+          (curried_spec
+            (arguments_spec
+              (argument_spec
+                (simple_type
+                  (long_identifier
+                    (identifier)))))
+            (simple_type
+              (long_identifier
+                (identifier)))))))))

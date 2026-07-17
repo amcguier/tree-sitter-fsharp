@@ -1786,7 +1786,12 @@ module.exports = grammar({
           "=",
           seq(
             alias($._interface_begin, "interface"),
-            scoped(repeat($._type_defn_elements), $._indent, $._dedent),
+            // interfaces may inherit (multiple) base interfaces
+            scoped(
+              repeat(choice($.class_inherits_decl, $._type_defn_elements)),
+              $._indent,
+              $._dedent,
+            ),
             "end",
           ),
         ),
