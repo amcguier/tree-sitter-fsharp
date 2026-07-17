@@ -227,3 +227,43 @@ type T =
                 (simple_type
                   (long_identifier
                     (identifier)))))))))))
+
+===
+constructor signature
+:language(fsharp_signature)
+===
+
+namespace N
+
+type T =
+    new: sender: string * reader: int -> T
+
+---
+
+(file
+  (namespace
+    (long_identifier
+      (identifier))
+    (type_definition
+      (anon_type_defn
+        (type_name
+          (identifier))
+        (type_extension_elements
+          (member_defn
+            (curried_spec
+              (arguments_spec
+                (argument_spec
+                  (argument_name_spec
+                    (identifier))
+                  (simple_type
+                    (long_identifier
+                      (identifier))))
+                (argument_spec
+                  (argument_name_spec
+                    (identifier))
+                  (simple_type
+                    (long_identifier
+                      (identifier)))))
+              (simple_type
+                (long_identifier
+                  (identifier))))))))))

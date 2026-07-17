@@ -80,6 +80,14 @@ module.exports = grammar(require("../fsharp/grammar"), {
           optional($.access_modifier),
           $.member_signature,
         ),
+        // Constructor signature: new: unit -> T
+        seq(
+          optional($.attributes),
+          optional($.access_modifier),
+          "new",
+          ":",
+          $.curried_spec,
+        ),
       ),
 
     // In a signature file `member X: T` is the body-less signature form.
